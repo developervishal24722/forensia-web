@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forensic Profile — Forensia</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="index.html">
+        <img src="logo.png" alt="Forensia Logo" style="width:38px;height:38px;border-radius:10px;object-fit:cover;" />
+        <div>
+          <span class="brand-title">FORENSIA</span>
+          <span class="brand-sub">by Forensis • SouL Developers</span>
+        </div>
+      </a>
+    </header>
+    <article class="doc" style="text-align:center;">
+      <span class="pill">FORENSIA MEMBER PROFILE</span>
+      <h1>Connect on Forensia</h1>
+      <p>Tap below to view this forensic student, mentor, or researcher's Mini-CV in the Forensia Android app.</p>
+      <div class="cta-row" style="justify-content:center;">
+        <a id="openAppBtn" class="btn btn-primary" href="index.html">Open Profile in Forensia</a>
+        <a class="btn btn-secondary" href="sponsor.html">Sponsor Opportunities</a>
+      </div>
+    </article>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const uid = params.get("uid");
+    if (uid) {
+      const deepLink = `forensia://user/${encodeURIComponent(uid)}`;
+      document.getElementById("openAppBtn").href = deepLink;
+      window.location.href = deepLink;
+    }
+  </script>
+</body>
+</html>

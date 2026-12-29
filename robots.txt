@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://developervishal24722.github.io/forensia-web/sitemap.xml

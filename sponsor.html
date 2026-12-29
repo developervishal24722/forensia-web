@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sponsor Opportunities &amp; Workshops — Forensia</title>
+  <meta name="description" content="Promote forensic science workshops, internships, lab openings, and courses directly to forensic students on Forensia." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 22px 0; }
+    .plan-card { background: var(--surface); border: 2px solid var(--border); border-radius: 16px; padding: 18px; cursor: pointer; transition: 0.2s; position: relative; color: var(--text); }
+    .plan-card.selected { border-color: var(--teal); box-shadow: 0 6px 20px rgba(31,110,97,0.18); }
+    .plan-badge { display: inline-block; background: #1F6E61; color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; margin-bottom: 8px; }
+    .plan-price { font-size: 28px; font-weight: 800; color: var(--text); margin: 6px 0; }
+    .plan-strike { font-size: 14px; color: var(--muted); text-decoration: line-through; margin-left: 6px; font-weight: 500; }
+    .sponsor-form { display: grid; gap: 14px; margin-top: 18px; }
+    .sponsor-form label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: var(--text); }
+    .sponsor-form input, .sponsor-form select, .sponsor-form textarea {
+      width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--border);
+      border-radius: 12px; font-size: 14px; font-family: inherit; background: var(--subtle); color: var(--text);
+    }
+    .row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .status-box { margin-top: 16px; padding: 14px 16px; border-radius: 12px; display: none; font-size: 14px; }
+    .status-ok { background: #e6f4f1; border: 1px solid #1F6E61; color: #134a41; display: block; }
+    .status-err { background: #fdecea; border: 1px solid #d93025; color: #8c1d18; display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="index.html">
+        <img src="logo.png" alt="Forensia Logo" style="width:38px;height:38px;border-radius:10px;object-fit:cover;" />
+        <div>
+          <span class="brand-title">FORENSIA</span>
+          <span class="brand-sub">by Forensis • SouL Developers</span>
+        </div>
+      </a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a class="active" href="sponsor.html">Sponsor</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <article class="doc">
+      <span class="pill">INTRODUCTORY B2B LAUNCH OFFER</span>
+      <h1>Promote Your Forensic Workshop, Lab, or Internship</h1>
+      <p>Reach forensic science students, M.Sc. researchers, and lab aspirants directly inside the <strong>Forensia</strong> app (pinned in <em>Explore → Opportunities</em> &amp; <em>For You</em> feed). Instant activation after payment.</p>
+
+      <div class="plan-grid" id="planGrid">
+        <div class="plan-card" data-plan="starter_3d">
+          <span class="plan-badge">LAUNCH PRICE</span>
+          <h3>Starter Boost</h3>
+          <div class="plan-price">₹49 <span class="plan-strike">₹499</span></div>
+          <p>3 days pinned visibility. Great for webinars &amp; short announcements.</p>
+        </div>
+        <div class="plan-card selected" data-plan="weekly_7d">
+          <span class="plan-badge">MOST POPULAR</span>
+          <h3>Weekly Spotlight</h3>
+          <div class="plan-price">₹99 <span class="plan-strike">₹999</span></div>
+          <p>7 days pinned visibility. Best for workshops &amp; internship deadlines.</p>
+        </div>
+        <div class="plan-card" data-plan="campaign_14d">
+          <span class="plan-badge">BEST VALUE</span>
+          <h3>Campus Campaign</h3>
+          <div class="plan-price">₹199 <span class="plan-strike">₹1,799</span></div>
+          <p>14 days pinned visibility. Ideal for courses, admissions &amp; lab hiring.</p>
+        </div>
+      </div>
+
+      <form class="sponsor-form" id="sponsorForm">
+        <div class="row-2">
+          <div>
+            <label for="orgName">Organization / Lab / University Name *</label>
+            <input id="orgName" type="text" required placeholder="e.g. Apex Cyber Forensics Lab" />
+          </div>
+          <div>
+            <label for="contactEmail">Contact Email (for receipt) *</label>
+            <input id="contactEmail" type="email" required placeholder="events@yourlab.org" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="opportunityKind">Opportunity Type *</label>
+            <select id="opportunityKind">
+              <option value="Workshop / Seminar">Workshop / Seminar</option>
+              <option value="Internship">Internship</option>
+              <option value="Research / PhD">Research / PhD</option>
+              <option value="Exam / Job Alert">Exam / Job Alert</option>
+            </select>
+          </div>
+          <div>
+            <label for="topicTag">Primary Forensic Topic *</label>
+            <select id="topicTag">
+              <option value="CyberForensics">CyberForensics</option>
+              <option value="Fingerprints">Fingerprints</option>
+              <option value="Toxicology">Toxicology</option>
+              <option value="DNA">DNA</option>
+              <option value="Ballistics">Ballistics</option>
+              <option value="QuestionedDocs">QuestionedDocs</option>
+              <option value="CrimeScene">CrimeScene</option>
+              <option value="Career">Career</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="caption">Announcement Details *</label>
+          <textarea id="caption" rows="4" required placeholder="Describe your workshop, internship eligibility, certificate details, or key highlights..."></textarea>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="deadline">Deadline / Event Date (Optional)</label>
+            <input id="deadline" type="text" placeholder="e.g. 20 Jan 2027" />
+          </div>
+          <div>
+            <label for="applyUrl">Official Registration / Apply URL *</label>
+            <input id="applyUrl" type="url" required placeholder="https://yourlab.org/register" />
+          </div>
+        </div>
+
+        <div>
+          <label for="bannerFile">Promotional Banner / Flyer Image (Optional)</label>
+          <input id="bannerFile" type="file" accept="image/*" />
+          <div id="bannerPreviewWrap" style="display:none;margin-top:10px;align-items:center;gap:12px;">
+            <img id="bannerPreview" alt="Banner preview" style="max-height:140px;border-radius:10px;border:1px solid #d5d1c5;" />
+            <button type="button" id="removeBannerBtn" class="btn btn-secondary" style="padding:8px 14px;font-size:13px;cursor:pointer;">Remove</button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" type="submit" id="payBtn" style="border:none;cursor:pointer;font-size:15px;">
+          Pay ₹99 &amp; Publish Immediately →
+        </button>
+      </form>
+
+      <div id="statusBox" class="status-box"></div>
+    </article>
+
+    <footer>
+      <div>© 2026 Forensia by Forensis • SouL Developers</div>
+      <div><a href="index.html">Home</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></div>
+    </footer>
+  </div>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script>
+    const FUNCTIONS_BASE = "https://us-central1-forensia-280107.cloudfunctions.net";
+    const PLAN_PRICES = { starter_3d: 49, weekly_7d: 99, campaign_14d: 199 };
+    let selectedPlan = "weekly_7d";
+    let bannerDataUrl = "";
+
+    const payBtn = document.getElementById("payBtn");
+    const statusBox = document.getElementById("statusBox");
+    const bannerInput = document.getElementById("bannerFile");
+    const bannerPreviewWrap = document.getElementById("bannerPreviewWrap");
+    const bannerPreview = document.getElementById("bannerPreview");
+
+    function compressImageToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 1080;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            let dataUrl = canvas.toDataURL("image/webp", 0.82);
+            if (!dataUrl.startsWith("data:image/webp")) {
+              dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+            }
+            if (dataUrl.length > 750000) {
+              dataUrl = canvas.toDataURL("image/jpeg", 0.65);
+            }
+            if (dataUrl.length > 750000) {
+              reject(new Error("Image is too large even after compression. Please pick a smaller flyer."));
+              return;
+            }
+            resolve(dataUrl);
+          };
+          img.onerror = () => reject(new Error("Could not read selected image."));
+          img.src = reader.result;
+        };
+        reader.onerror = () => reject(new Error("Could not read file."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    bannerInput.addEventListener("change", async () => {
+      const file = bannerInput.files && bannerInput.files[0];
+      if (!file) {
+        bannerDataUrl = "";
+        bannerPreviewWrap.style.display = "none";
+        return;
+      }
+      try {
+        bannerDataUrl = await compressImageToDataUrl(file);
+        bannerPreview.src = bannerDataUrl;
+        bannerPreviewWrap.style.display = "flex";
+      } catch (err) {
+        bannerDataUrl = "";
+        bannerInput.value = "";
+        bannerPreviewWrap.style.display = "none";
+        showStatus(err.message, false);
+      }
+    });
+
+    document.getElementById("removeBannerBtn").addEventListener("click", () => {
+      bannerDataUrl = "";
+      bannerInput.value = "";
+      bannerPreviewWrap.style.display = "none";
+    });
+
+    document.querySelectorAll(".plan-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".plan-card").forEach((c) => c.classList.remove("selected"));
+        card.classList.add("selected");
+        selectedPlan = card.dataset.plan;
+        payBtn.textContent = `Pay ₹${PLAN_PRICES[selectedPlan]} & Publish Immediately →`;
+      });
+    });
+
+    function showStatus(msg, ok) {
+      statusBox.className = "status-box " + (ok ? "status-ok" : "status-err");
+      statusBox.innerHTML = msg;
+    }
+
+    document.getElementById("sponsorForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      payBtn.disabled = true;
+      payBtn.textContent = "Creating order...";
+      statusBox.className = "status-box";
+
+      const payload = {
+        planId: selectedPlan,
+        orgName: document.getElementById("orgName").value.trim(),
+        contactEmail: document.getElementById("contactEmail").value.trim(),
+        opportunityKind: document.getElementById("opportunityKind").value,
+        topicTag: document.getElementById("topicTag").value,
+        caption: document.getElementById("caption").value.trim(),
+        deadline: document.getElementById("deadline").value.trim(),
+        applyUrl: document.getElementById("applyUrl").value.trim(),
+        bannerDataUrl,
+      };
+
+      try {
+        const orderRes = await fetch(`${FUNCTIONS_BASE}/createSponsorOrder`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const orderData = await orderRes.json();
+        if (!orderRes.ok) throw new Error(orderData.error || "Could not start payment.");
+
+        const rzp = new Razorpay({
+          key: orderData.keyId,
+          amount: orderData.amountPaise,
+          currency: orderData.currency,
+          name: "Forensia B2B Sponsor",
+          description: orderData.planLabel,
+          order_id: orderData.orderId,
+          prefill: { email: payload.contactEmail, name: payload.orgName },
+          theme: { color: "#1F6E61" },
+          handler: async function (response) {
+            try {
+              const verifyRes = await fetch(`${FUNCTIONS_BASE}/verifySponsorPayment`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(response),
+              });
+              const verifyData = await verifyRes.json();
+              if (!verifyRes.ok) throw new Error(verifyData.error || "Verification failed.");
+              const expires = new Date(verifyData.sponsoredUntil).toLocaleDateString();
+              showStatus(
+                `<strong>Published!</strong> Your sponsored opportunity is now live on Forensia (Post ID: <code>${verifyData.postId}</code>) and pinned until <strong>${expires}</strong>.`,
+                true
+              );
+              document.getElementById("sponsorForm").reset();
+              bannerDataUrl = "";
+              bannerPreviewWrap.style.display = "none";
+            } catch (err) {
+              showStatus(err.message || "Payment verification failed.", false);
+            } finally {
+              payBtn.disabled = false;
+              payBtn.textContent = `Pay ₹${PLAN_PRICES[selectedPlan]} & Publish Immediately →`;
+            }
+          },
+          modal: {
+            ondismiss: () => {
+              payBtn.disabled = false;
+              payBtn.textContent = `Pay ₹${PLAN_PRICES[selectedPlan]} & Publish Immediately →`;
+            },
+          },
+        });
+        rzp.open();
+      } catch (err) {
+        showStatus(err.message || "Something went wrong.", false);
+        payBtn.disabled = false;
+        payBtn.textContent = `Pay ₹${PLAN_PRICES[selectedPlan]} & Publish Immediately →`;
+      }
+    });
+  </script>
+</body>
+</html>
